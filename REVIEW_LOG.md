@@ -2,6 +2,10 @@
 
 Cada ronda del agente revisor se añade arriba: fecha, qué se observó, qué se cambió y qué queda pendiente.
 
+## Estética collage de fotolibro · 3 dic 2026 (encargo de Iyán)
+
+Sustituye al rediseño artesanal de la mañana. Referencias: libros de Alec Soth y la limpieza de WeTransfer. Papel con trama suave, biblioteca de 13 fotos en `fotos/`, portada como collage (carta escaneada, habitación, manos leyendo) con índice de fotos con número de página, notas a boli azul, listas como índices, botones negros. Descubrir ilustra los intereses con fotos de la biblioteca (la cara sigue oculta hasta el match). Fuentes: Inter Tight, Inter y Covered By Your Grace. Pendiente: tanda de fotos con personas (después) y fotos más frías (mar, niebla) para equilibrar.
+
 ## Rediseño artesanal · 3 dic 2026 (encargo de Iyán)
 
 Toda la web (portada e interior) pasa a una estética hecha a mano a partir de las referencias de Iyán: cartas antiguas, libretas de rayas y fotolibros con anotaciones a rotulador. Papel con grano, tinta azul de bolígrafo, lacre rojo, sellos de tampón, cinta adhesiva y notas amarillas; letra a mano para titulares, cursiva para cartas y máquina de escribir para códigos. La portada sustituye el vídeo por un collage (carta, sobre con sello y matasellos, lacre y dos copias de fotos con pie y número de página). Modo oscuro como «escritorio de noche». Las pruebas sirven ahora las fuentes reales en local (`tests/fonts/`). Pendiente: incorporar las fotografías propias de Iyán cuando las mande.

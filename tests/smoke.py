@@ -39,8 +39,8 @@ def serve():
 FONTS = Path(__file__).parent / "fonts"
 FONT_CSS = "".join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:block;src:url(https://fonts.local/{f}) format('woff2')}}" for n, w, f in [
     ("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 500, "inter-latin-500-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2"),
-    ("Patrick Hand SC", 400, "patrick-hand-sc-latin-400-normal.woff2"), ("Nothing You Could Do", 400, "nothing-you-could-do-latin-400-normal.woff2"),
-    ("Special Elite", 400, "special-elite-latin-400-normal.woff2")])
+    ("Inter Tight", 500, "inter-tight-latin-500-normal.woff2"), ("Inter Tight", 600, "inter-tight-latin-600-normal.woff2"), ("Inter Tight", 700, "inter-tight-latin-700-normal.woff2"),
+    ("Covered By Your Grace", 400, "covered-by-your-grace-latin-400-normal.woff2")])
 
 def new_page(b, url, w, h, lang="es", theme="light", seed=True, logged=False, extra=None):
     ctx = b.new_context(viewport={"width":w,"height":h})
@@ -221,7 +221,7 @@ def run():
         # 5d. Portada artesanal: collage en lugar de vídeo
         pg, errs = new_page(b, url, 400, 860, seed=False)
         time.sleep(.6)
-        check(js(pg, "!document.querySelector('video') && !!document.querySelector('.collage .c-letter') && !!document.querySelector('.collage .c-env')"), "portada: collage de carta y sobre, sin vídeo")
+        check(js(pg, "!document.querySelector('video') && !!document.querySelector('.collage .c-scan') && document.querySelectorAll('.idx img').length===5"), "portada: collage de carta y sobre, sin vídeo")
         no_hscroll(pg, "portada collage")
         check(not errs, f"portada collage: sin errores JS {errs[:1]}")
         pg.context.close()
