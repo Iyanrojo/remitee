@@ -2,6 +2,10 @@
 
 Cada ronda del agente revisor se añade arriba: fecha, qué se observó, qué se cambió y qué queda pendiente.
 
+## Rediseño artesanal · 3 dic 2026 (encargo de Iyán)
+
+Toda la web (portada e interior) pasa a una estética hecha a mano a partir de las referencias de Iyán: cartas antiguas, libretas de rayas y fotolibros con anotaciones a rotulador. Papel con grano, tinta azul de bolígrafo, lacre rojo, sellos de tampón, cinta adhesiva y notas amarillas; letra a mano para titulares, cursiva para cartas y máquina de escribir para códigos. La portada sustituye el vídeo por un collage (carta, sobre con sello y matasellos, lacre y dos copias de fotos con pie y número de página). Modo oscuro como «escritorio de noche». Las pruebas sirven ahora las fuentes reales en local (`tests/fonts/`). Pendiente: incorporar las fotografías propias de Iyán cuando las mande.
+
 ## Ronda 8 · 27 nov 2026
 
 **Qué vi.** Pruebas en verde (94/94) y la auditoría de nombres accesibles, etiquetas y áreas táctiles salió limpia en Descubrir, Cartas, Perfil, landing y acceso (es/en). El problema serio estaba en el Perfil: los cambios solo se guardaban con «Guardar cambios», que está al final de un formulario muy largo (unos 3.000 px en móvil). Si cambiabas la profesión arriba y tocabas otra pestaña, o cambiabas de idioma, lo escrito se perdía sin avisar. Las biografías decían «Máximo 200/800 caracteres» sin contador, aunque el tutorial de alta sí lo tiene. Seguía pendiente un control visible para pausar el vídeo del hero (WCAG 2.2.2).

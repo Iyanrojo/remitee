@@ -35,12 +35,20 @@ def serve():
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
 
+# Fuentes reales (OFL) servidas en local para que las capturas se vean como la web publicada
+FONTS = Path(__file__).parent / "fonts"
+FONT_CSS = "".join(f"@font-face{{font-family:'{n}';font-weight:{w};font-display:block;src:url(https://fonts.local/{f}) format('woff2')}}" for n, w, f in [
+    ("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 500, "inter-latin-500-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2"),
+    ("Patrick Hand SC", 400, "patrick-hand-sc-latin-400-normal.woff2"), ("Nothing You Could Do", 400, "nothing-you-could-do-latin-400-normal.woff2"),
+    ("Special Elite", 400, "special-elite-latin-400-normal.woff2")])
+
 def new_page(b, url, w, h, lang="es", theme="light", seed=True, logged=False, extra=None):
     ctx = b.new_context(viewport={"width":w,"height":h})
     pg = ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.route("**/www.gstatic.com/**", lambda r: r.fulfill(status=200, content_type="text/javascript", body=""))
-    pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+    pg.route("**/fonts.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="text/css", body=FONT_CSS))
+    pg.route("https://fonts.local/**", lambda r: r.fulfill(status=200, content_type="font/woff2", body=(FONTS/r.request.url.rsplit("/",1)[1]).read_bytes()))
     pg.route("**/firebase-config.js", lambda r: r.fulfill(status=200, content_type="text/javascript", body=MOCK))
     init = f'localStorage.setItem("remitee-lang","{lang}");localStorage.setItem("remitee-theme","{theme}");'
     if seed: init += 'if(!localStorage.getItem("mockdb"))localStorage.setItem("mockdb",' + json.dumps(json.dumps({**SEED, **(extra or {})})) + ');'
@@ -210,17 +218,13 @@ def run():
         time.sleep(1.2); js(pg, "location.hash='#descubrir'"); time.sleep(.5)
         check("Ana" not in js(pg, "document.querySelector('#view').innerText"), "perfil oculto no aparece en Descubrir")
         pg.context.close()
-        # 5d. Movimiento reducido: el vídeo del hero no se reproduce en bucle
-        ctx = b.new_context(viewport={"width":400,"height":860}, reduced_motion="reduce"); pg = ctx.new_page()
-        pg.route("**/www.gstatic.com/**", lambda r: r.fulfill(status=200, content_type="text/javascript", body=""))
-        pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
-        pg.route("**/firebase-config.js", lambda r: r.fulfill(status=200, content_type="text/javascript", body=MOCK))
-        pg.goto(url); time.sleep(1)
-        check(js(pg, "(()=>{const v=document.querySelector('#heroVid'); return v.dataset.still==='1' && !v.loop && !v.hasAttribute('autoplay')})()"), "con «reducir movimiento» el vídeo del hero se queda quieto")
-        check(js(pg, "(()=>{const t=document.querySelector('#vtog'); return !!t && !t.hidden && ['Reproducir vídeo','Play video'].includes(t.getAttribute('aria-label')) && t.getBoundingClientRect().height>=44})()"), "vídeo del hero: botón visible «Reproducir vídeo» de 44 px")
-        click(pg, "#vtog"); time.sleep(.4)
-        check(js(pg, "document.querySelector('#vtog').getAttribute('aria-label')") in ("Pausar vídeo", "Pause video"), "vídeo del hero: al pulsarlo se reproduce y ofrece pausar")
-        ctx.close()
+        # 5d. Portada artesanal: collage en lugar de vídeo
+        pg, errs = new_page(b, url, 400, 860, seed=False)
+        time.sleep(.6)
+        check(js(pg, "!document.querySelector('video') && !!document.querySelector('.collage .c-letter') && !!document.querySelector('.collage .c-env')"), "portada: collage de carta y sobre, sin vídeo")
+        no_hscroll(pg, "portada collage")
+        check(not errs, f"portada collage: sin errores JS {errs[:1]}")
+        pg.context.close()
         # 5f. Perfil: contador de la biografía, «Guardar cambios» a la vista y cambios que no se pierden al salir
         pg, errs = new_page(b, url, 400, 860, logged=True, extra=ME)
         js(pg, "location.hash='#perfil'"); time.sleep(.5); close_overlays(pg); js(pg, "document.querySelectorAll('.vpop').forEach(o=>o.remove())")
